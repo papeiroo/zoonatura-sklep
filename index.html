@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZooNatura – Sklep Zoologiczny | Karmy i Akcesoria dla Zwierząt</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #196428;
+  --green-dark: #0f3d18;
+  --green-mid: #2a7a3d;
+  --green-light: #e8f2ea;
+  --green-xlight: #f4faf5;
+  --gold: #C9A84C;
+  --gold-light: #e8d49a;
+  --gold-dark: #9a7a2e;
+  --gold-xlight: #fdf8ee;
+  --white: #ffffff;
+  --off-white: #fafaf8;
+  --text: #1a1a18;
+  --text-muted: #5a5a50;
+  --text-light: #8a8a7a;
+  --border: #e4e4d8;
+  --border-light: #f0f0e8;
+  --shadow: 0 2px 16px rgba(25,100,40,0.08);
+  --shadow-lg: 0 8px 40px rgba(25,100,40,0.14);
+  --radius: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--off-white);font-size:15px;line-height:1.6}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+button{cursor:pointer;border:none;font-family:inherit}
+ul{list-style:none}
+
+/* ── TOP BAR ── */
+.topbar{background:var(--green-dark);color:#c8e6c9;font-size:12.5px;padding:7px 0;text-align:center}
+.topbar-inner{display:flex;justify-content:center;gap:32px;max-width:1400px;margin:0 auto;padding:0 24px;flex-wrap:wrap}
+.topbar a{color:#a5d6a7;transition:color .2s}
+.topbar a:hover{color:#fff}
+.topbar span{display:flex;align-items:center;gap:5px}
+.topbar-icon{font-size:14px}
+
+/* ── HEADER ── */
+header{background:var(--white);position:sticky;top:0;z-index:200;border-bottom:1px solid var(--border)}
+.header-main{max-width:1400px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:20px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo-icon{width:44px;height:44px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.logo-icon::before{content:'🐾';font-size:22px}
+.logo-text{display:flex;flex-direction:column;line-height:1}
+.logo-name{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--green);letter-spacing:-0.5px}
+.logo-tagline{font-size:10.5px;color:var(--gold-dark);font-weight:500;letter-spacing:1.5px;text-transform:uppercase}
+
+.search-bar{flex:1;max-width:520px;position:relative}
+.search-bar input{width:100%;padding:10px 46px 10px 16px;border:1.5px solid var(--border);border-radius:50px;font-size:14px;font-family:inherit;background:var(--off-white);transition:border-color .2s,box-shadow .2s;color:var(--text)}
+.search-bar input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(25,100,40,0.1)}
+.search-bar input::placeholder{color:var(--text-light)}
+.search-btn{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;background:var(--green);border-radius:50px;color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.search-btn:hover{background:var(--green-mid)}
+
+.header-actions{display:flex;align-items:center;gap:4px;margin-left:auto}
+.haction{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 12px;border-radius:var(--radius);color:var(--text-muted);font-size:11px;transition:all .2s;position:relative}
+.haction:hover{background:var(--green-light);color:var(--green)}
+.haction-icon{font-size:22px}
+.cart-badge{position:absolute;top:5px;right:8px;background:var(--gold);color:#fff;width:17px;height:17px;border-radius:50%;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center}
+
+/* ── MAIN NAV ── */
+nav.main-nav{background:var(--green);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.nav-inner{max-width:1400px;margin:0 auto;padding:0 24px;display:flex;align-items:stretch}
+.nav-item{position:relative}
+.nav-link{display:flex;align-items:center;gap:6px;padding:0 16px;height:48px;color:rgba(255,255,255,.9);font-size:14px;font-weight:500;transition:all .2s;white-space:nowrap;letter-spacing:.2px}
+.nav-link:hover,.nav-item:hover .nav-link{background:rgba(255,255,255,.12);color:#fff}
+.nav-link .arr{font-size:10px;opacity:.7}
+.nav-item.promo .nav-link{color:var(--gold-light)}
+
+.dropdown{display:none;position:absolute;top:100%;left:0;background:#fff;border:1px solid var(--border);border-radius:0 0 var(--radius-lg) var(--radius-lg);box-shadow:var(--shadow-lg);min-width:260px;z-index:300;padding:8px 0;animation:fadeDown .18s ease}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.nav-item:hover .dropdown{display:block}
+.dropdown-col{padding:8px 0}
+.dropdown-header{padding:6px 20px;font-size:11px;font-weight:600;color:var(--green);letter-spacing:1.2px;text-transform:uppercase}
+.dropdown a{display:block;padding:7px 20px;font-size:13.5px;color:var(--text-muted);transition:all .15s}
+.dropdown a:hover{color:var(--green);padding-left:26px;background:var(--green-xlight)}
+
+.mega-dropdown{display:none;position:absolute;top:100%;left:-100px;background:#fff;border:1px solid var(--border);border-radius:0 0 var(--radius-lg) var(--radius-lg);box-shadow:var(--shadow-lg);z-index:300;padding:24px;min-width:680px;animation:fadeDown .18s ease}
+.nav-item:hover .mega-dropdown{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.mega-col{padding:0 16px}
+.mega-col:not(:last-child){border-right:1px solid var(--border-light)}
+.mega-col h4{font-size:11px;font-weight:600;color:var(--green);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--gold);display:inline-block}
+.mega-col a{display:block;padding:4px 0;font-size:13px;color:var(--text-muted);transition:all .15s}
+.mega-col a:hover{color:var(--green);padding-left:8px}
+
+/* ── HERO ── */
+.hero{background:var(--green-dark);min-height:520px;display:flex;align-items:center;overflow:hidden;position:relative}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.hero-inner{max-width:1400px;margin:0 auto;padding:60px 24px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;width:100%}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.4);color:var(--gold-light);padding:6px 14px;border-radius:50px;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:20px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,58px);font-weight:700;color:#fff;line-height:1.15;margin-bottom:18px}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero-sub{color:rgba(255,255,255,.7);font-size:17px;line-height:1.7;margin-bottom:32px;max-width:480px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{background:var(--gold);color:#fff;padding:13px 28px;border-radius:50px;font-size:15px;font-weight:600;transition:all .25s;display:inline-flex;align-items:center;gap:8px;box-shadow:0 4px 16px rgba(201,168,76,.4)}
+.btn-primary:hover{background:var(--gold-dark);transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,168,76,.5)}
+.btn-outline{background:transparent;color:#fff;padding:13px 28px;border-radius:50px;font-size:15px;font-weight:500;border:1.5px solid rgba(255,255,255,.35);transition:all .25s;display:inline-flex;align-items:center;gap:8px}
+.btn-outline:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.6)}
+.hero-visual{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.hero-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius-xl);padding:20px;display:flex;flex-direction:column;align-items:center;gap:8px;transition:all .25s;cursor:pointer;flex:1;min-width:110px}
+.hero-card:hover{background:rgba(255,255,255,.14);transform:translateY(-4px)}
+.hero-card-emoji{font-size:40px}
+.hero-card-label{color:rgba(255,255,255,.85);font-size:13px;font-weight:500;text-align:center}
+.hero-card-count{color:rgba(201,168,76,.85);font-size:11px}
+
+/* ── PROMOS STRIP ── */
+.promos-strip{background:var(--gold-xlight);border-bottom:1px solid var(--gold-light)}
+.promos-inner{max-width:1400px;margin:0 auto;padding:12px 24px;display:flex;justify-content:center;gap:40px;flex-wrap:wrap}
+.promo-item{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--text-muted)}
+.promo-item strong{color:var(--green-dark);font-weight:600}
+.promo-icon{font-size:18px}
+
+/* ── SECTION ── */
+.section{padding:56px 0}
+.section-inner{max-width:1400px;margin:0 auto;padding:0 24px}
+.section-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:32px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(24px,3vw,34px);font-weight:700;color:var(--green-dark)}
+.section-title span{color:var(--gold)}
+.section-sub{font-size:15px;color:var(--text-muted);margin-top:4px}
+.view-all{color:var(--green);font-weight:600;font-size:14px;display:flex;align-items:center;gap:4px;transition:gap .2s}
+.view-all:hover{gap:10px}
+
+/* ── CATEGORIES GRID ── */
+.cats-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:14px}
+.cat-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 12px;display:flex;flex-direction:column;align-items:center;gap:10px;transition:all .25s;cursor:pointer;position:relative;overflow:hidden}
+.cat-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--green);transform:scaleX(0);transition:transform .25s}
+.cat-card:hover{border-color:var(--green-mid);box-shadow:var(--shadow);transform:translateY(-3px)}
+.cat-card:hover::before{transform:scaleX(1)}
+.cat-emoji{font-size:36px;transition:transform .25s}
+.cat-card:hover .cat-emoji{transform:scale(1.15)}
+.cat-name{font-size:13px;font-weight:600;color:var(--text);text-align:center}
+.cat-count{font-size:11px;color:var(--text-light)}
+
+/* ── PRODUCTS GRID ── */
+.products-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.product-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;transition:all .25s;display:flex;flex-direction:column;position:relative}
+.product-card:hover{border-color:var(--green-mid);box-shadow:var(--shadow-lg);transform:translateY(-4px)}
+.product-img-wrap{aspect-ratio:1;background:var(--off-white);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;font-size:72px}
+.product-badge{position:absolute;top:10px;left:10px;padding:3px 10px;border-radius:50px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+.badge-sale{background:#e53935;color:#fff}
+.badge-new{background:var(--green);color:#fff}
+.badge-hit{background:var(--gold);color:#fff}
+.product-wishlist{position:absolute;top:10px;right:10px;width:32px;height:32px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);font-size:15px;transition:all .2s;cursor:pointer;opacity:0}
+.product-card:hover .product-wishlist{opacity:1}
+.product-wishlist:hover{background:var(--green-light);border-color:var(--green)}
+.product-body{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1;gap:6px}
+.product-brand{font-size:11px;color:var(--text-light);font-weight:600;letter-spacing:.8px;text-transform:uppercase}
+.product-name{font-size:14px;font-weight:500;color:var(--text);line-height:1.4;flex:1}
+.product-weight{font-size:12px;color:var(--text-light)}
+.product-footer{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-top:10px;border-top:1px solid var(--border-light)}
+.product-price{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--green-dark)}
+.product-price-old{font-size:12px;color:var(--text-light);text-decoration:line-through;margin-bottom:2px}
+.add-to-cart{background:var(--green);color:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;transition:all .2s}
+.add-to-cart:hover{background:var(--green-mid);transform:scale(1.1)}
+
+/* ── BANNER ── */
+.promo-banner{background:var(--green);border-radius:var(--radius-xl);padding:48px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;overflow:hidden;position:relative}
+.promo-banner::after{content:'🐾';position:absolute;right:200px;top:-20px;font-size:180px;opacity:.06;transform:rotate(-15deg)}
+.promo-banner h2{font-family:'Playfair Display',serif;font-size:36px;color:#fff;font-weight:700;line-height:1.2;margin-bottom:10px}
+.promo-banner h2 span{color:var(--gold)}
+.promo-banner p{color:rgba(255,255,255,.75);font-size:15px;margin-bottom:20px}
+.promo-banner-visual{display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(255,255,255,.1);border-radius:var(--radius-xl);padding:24px 32px}
+.promo-banner-visual .big-pct{font-family:'Playfair Display',serif;font-size:64px;font-weight:700;color:var(--gold);line-height:1}
+.promo-banner-visual p{color:rgba(255,255,255,.8);font-size:13px;text-align:center}
+
+/* ── BRANDS ── */
+.brands-row{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:8px 0}
+.brand-pill{background:#fff;border:1px solid var(--border);border-radius:50px;padding:10px 22px;font-size:14px;font-weight:600;color:var(--text-muted);transition:all .2s;cursor:pointer}
+.brand-pill:hover{border-color:var(--green);color:var(--green);background:var(--green-xlight)}
+.brand-pill.active{border-color:var(--green);color:var(--green);background:var(--green-light);font-weight:700}
+
+/* ── FEATURES ── */
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.feature-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;display:flex;flex-direction:column;gap:14px}
+.feature-icon{width:52px;height:52px;background:var(--green-light);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:26px}
+.feature-title{font-weight:700;font-size:16px;color:var(--green-dark)}
+.feature-desc{font-size:13.5px;color:var(--text-muted);line-height:1.6}
+
+/* ── ADVICE SECTION ── */
+.advice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.advice-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;transition:all .2s;cursor:pointer}
+.advice-card:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.advice-img{height:180px;background:var(--green-light);display:flex;align-items:center;justify-content:center;font-size:80px}
+.advice-body{padding:18px 20px}
+.advice-tag{display:inline-block;background:var(--green-light);color:var(--green);font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:3px 10px;border-radius:50px;margin-bottom:8px}
+.advice-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:600;color:var(--text);line-height:1.3;margin-bottom:6px}
+.advice-meta{font-size:12px;color:var(--text-light)}
+
+/* ── NEWSLETTER ── */
+.newsletter{background:var(--green-dark);padding:56px 0}
+.newsletter-inner{max-width:600px;margin:0 auto;padding:0 24px;text-align:center}
+.newsletter h2{font-family:'Playfair Display',serif;font-size:34px;color:#fff;margin-bottom:10px}
+.newsletter h2 span{color:var(--gold)}
+.newsletter p{color:rgba(255,255,255,.7);margin-bottom:28px;font-size:15px}
+.newsletter-form{display:flex;gap:10px;max-width:460px;margin:0 auto}
+.newsletter-form input{flex:1;padding:13px 18px;border-radius:50px;border:none;font-size:14px;font-family:inherit;background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.2)}
+.newsletter-form input::placeholder{color:rgba(255,255,255,.45)}
+.newsletter-form input:focus{outline:none;border-color:var(--gold)}
+.newsletter-form button{background:var(--gold);color:#fff;padding:13px 24px;border-radius:50px;font-size:14px;font-weight:700;white-space:nowrap;transition:background .2s}
+.newsletter-form button:hover{background:var(--gold-dark)}
+.nl-note{color:rgba(255,255,255,.4);font-size:11.5px;margin-top:10px}
+
+/* ── FOOTER ── */
+footer{background:var(--green-dark);border-top:1px solid rgba(255,255,255,.08)}
+.footer-main{max-width:1400px;margin:0 auto;padding:48px 24px 32px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:40px}
+.footer-brand{}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.footer-logo-icon{width:40px;height:40px;background:var(--green-mid);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
+.footer-logo-name{font-family:'Playfair Display',serif;font-size:20px;color:#fff;font-weight:700}
+.footer-desc{color:rgba(255,255,255,.55);font-size:13.5px;line-height:1.7;margin-bottom:18px}
+.footer-socials{display:flex;gap:8px}
+.social-btn{width:36px;height:36px;background:rgba(255,255,255,.08);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;color:rgba(255,255,255,.65);transition:all .2s}
+.social-btn:hover{background:var(--green-mid);color:#fff}
+.footer-col h4{color:#fff;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.1)}
+.footer-col a{display:block;color:rgba(255,255,255,.55);font-size:13.5px;padding:4px 0;transition:color .2s}
+.footer-col a:hover{color:var(--gold-light)}
+.footer-bottom{max-width:1400px;margin:0 auto;padding:16px 24px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-bottom p{color:rgba(255,255,255,.35);font-size:12.5px}
+.footer-payments{display:flex;gap:8px;align-items:center}
+.pay-badge{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:4px 10px;font-size:11px;font-weight:600;color:rgba(255,255,255,.5);letter-spacing:.5px}
+
+/* ── FILTER BAR ── */
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;align-items:center}
+.filter-label{font-size:13.5px;font-weight:600;color:var(--text-muted);margin-right:4px}
+.filter-btn{background:#fff;border:1px solid var(--border);border-radius:50px;padding:7px 16px;font-size:13px;color:var(--text-muted);transition:all .2s;font-family:inherit}
+.filter-btn:hover,.filter-btn.active{background:var(--green);color:#fff;border-color:var(--green)}
+
+/* ── RATING ── */
+.product-rating{display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--text-light)}
+.stars{color:var(--gold);font-size:12px}
+
+/* ── BACK TO TOP ── */
+#btt{position:fixed;bottom:24px;right:24px;width:44px;height:44px;background:var(--green);color:#fff;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:20px;box-shadow:var(--shadow-lg);z-index:500;transition:all .2s}
+#btt:hover{background:var(--green-mid);transform:translateY(-2px)}
+#btt.show{display:flex}
+
+@media(max-width:1200px){.cats-grid{grid-template-columns:repeat(4,1fr)}.products-grid{grid-template-columns:repeat(3,1fr)}.footer-main{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:768px){.hero-inner{grid-template-columns:1fr}.hero-visual{display:none}.cats-grid{grid-template-columns:repeat(4,1fr)}.products-grid{grid-template-columns:repeat(2,1fr)}.features-grid{grid-template-columns:repeat(2,1fr)}.advice-grid{grid-template-columns:1fr}.nav-inner{overflow-x:auto}.footer-main{grid-template-columns:1fr 1fr}.mega-dropdown{min-width:320px;grid-template-columns:1fr 1fr}.promo-banner{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <span class="topbar-icon">🚚</span> Darmowa dostawa od 149 zł
+    <a href="#"><span class="topbar-icon">📧</span> <strong>10% rabatu</strong> z Newsletterem</a>
+    <a href="#"><span class="topbar-icon">⭐</span> Program lojalnościowy – Zbieraj Łapki</a>
+    <a href="#"><span class="topbar-icon">🔄</span> Darmowy zwrot do 45 dni</a>
+    <a href="#"><span class="topbar-icon">📍</span> Znajdź sklep</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-main">
+    <a href="#" class="logo">
+      <div class="logo-icon"></div>
+      <div class="logo-text">
+        <span class="logo-name">ZooNatura</span>
+        <span class="logo-tagline">Sklep Zoologiczny</span>
+      </div>
+    </a>
+    <div class="search-bar">
+      <input type="text" placeholder="Szukaj karmy, zabawek, akcesoriów..." id="searchInput">
+      <button class="search-btn" onclick="handleSearch()">🔍</button>
+    </div>
+    <div class="header-actions">
+      <a href="#" class="haction"><span class="haction-icon">👤</span>Konto</a>
+      <a href="#" class="haction"><span class="haction-icon">♡</span>Lista życzeń</a>
+      <a href="#" class="haction" style="position:relative"><span class="haction-icon">🛒</span>Koszyk<span class="cart-badge" id="cartCount">0</span></a>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN NAV -->
+<nav class="main-nav">
+  <div class="nav-inner">
+    <div class="nav-item">
+      <a href="#" class="nav-link">🐕 Pies <span class="arr">▾</span></a>
+      <div class="mega-dropdown">
+        <div class="mega-col">
+          <h4>Karma</h4>
+          <a href="#" onclick="filterProducts('pies-karma')">Sucha karma dla psa</a>
+          <a href="#" onclick="filterProducts('pies-karma')">Mokra karma dla psa</a>
+          <a href="#" onclick="filterProducts('pies-karma')">Przysmaki dla psa</a>
+          <a href="#" onclick="filterProducts('pies-karma')">Dieta BARF</a>
+          <a href="#" onclick="filterProducts('pies-karma')">Karma ekologiczna</a>
+          <a href="#" onclick="filterProducts('pies-karma')">Witaminy dla psa</a>
+          <a href="#" onclick="filterProducts('pies-karma')">Diety VET</a>
+        </div>
+        <div class="mega-col">
+          <h4>Posłania</h4>
+          <a href="#">Legowiska dla psów</a>
+          <a href="#">Poduszki dla psów</a>
+          <a href="#">Kosze dla psów</a>
+          <a href="#">Budki dla psa</a>
+          <a href="#">Koce dla psów</a>
+          <a href="#">Maty chłodzące</a>
+        </div>
+        <div class="mega-col">
+          <h4>Spacery</h4>
+          <a href="#">Smycze</a>
+          <a href="#">Obroże dla psa</a>
+          <a href="#">Szelki dla psów</a>
+          <a href="#">Kagańce</a>
+          <a href="#">Ubranka dla psa</a>
+          <a href="#">Woreczki na odchody</a>
+        </div>
+        <div class="mega-col">
+          <h4>Akcesoria</h4>
+          <a href="#">Zabawki dla psów</a>
+          <a href="#">Miski i fontanny</a>
+          <a href="#">Pielęgnacja i higiena</a>
+          <a href="#">Szkolenie psa</a>
+          <a href="#">Transport</a>
+          <a href="#">Szczeniąta & Junior</a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a href="#" class="nav-link">🐈 Kot <span class="arr">▾</span></a>
+      <div class="mega-dropdown">
+        <div class="mega-col">
+          <h4>Karma</h4>
+          <a href="#" onclick="filterProducts('kot-karma')">Karma mokra dla kota</a>
+          <a href="#" onclick="filterProducts('kot-karma')">Karma sucha dla kota</a>
+          <a href="#" onclick="filterProducts('kot-karma')">Przysmaki dla kota</a>
+          <a href="#" onclick="filterProducts('kot-karma')">Diety VET</a>
+          <a href="#" onclick="filterProducts('kot-karma')">Karma ekologiczna</a>
+          <a href="#" onclick="filterProducts('kot-karma')">Suplementy i witaminy</a>
+        </div>
+        <div class="mega-col">
+          <h4>Posłanie</h4>
+          <a href="#">Legowiska dla kota</a>
+          <a href="#">Jaskinie dla kota</a>
+          <a href="#">Domki dla kota</a>
+          <a href="#">Hamaki dla kota</a>
+          <a href="#">Poduszki dla kota</a>
+          <a href="#">Koce dla kota</a>
+        </div>
+        <div class="mega-col">
+          <h4>Drapaki</h4>
+          <a href="#">Drapaki dla kota</a>
+          <a href="#">Wieże dla kota</a>
+          <a href="#">Maty do drapania</a>
+          <a href="#">Żwirek dla kotów</a>
+          <a href="#">Kuwety dla kota</a>
+          <a href="#">Akcesoria do kuwety</a>
+        </div>
+        <div class="mega-col">
+          <h4>Akcesoria</h4>
+          <a href="#">Zabawki dla kota</a>
+          <a href="#">Miski i fontanny</a>
+          <a href="#">Pielęgnacja kota</a>
+          <a href="#">Transport kota</a>
+          <a href="#">Bezpieczeństwo</a>
+          <a href="#">Kocięta</a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a href="#" class="nav-link">🐹 Małe zwierzęta <span class="arr">▾</span></a>
+      <div class="dropdown">
+        <div class="dropdown-col">
+          <div class="dropdown-header">Karma</div>
+          <a href="#">Karma dla gryzoni</a>
+          <a href="#">Siano dla gryzoni</a>
+          <a href="#">Przekąski dla gryzoni</a>
+          <div class="dropdown-header" style="margin-top:8px">Akcesoria</div>
+          <a href="#">Klatki dla gryzoni</a>
+          <a href="#">Wybieg dla królików</a>
+          <a href="#">Wyposażenie klatki</a>
+          <a href="#">Zabawki dla gryzoni</a>
+          <a href="#">Pielęgnacja gryzoni</a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a href="#" class="nav-link">🦜 Ptaki <span class="arr">▾</span></a>
+      <div class="dropdown">
+        <div class="dropdown-col">
+          <div class="dropdown-header">Karma</div>
+          <a href="#">Karma podstawowa</a>
+          <a href="#">Karma uzupełniająca</a>
+          <a href="#">Kolby dla ptaków</a>
+          <div class="dropdown-header" style="margin-top:8px">Dom i akcesoria</div>
+          <a href="#">Klatki dla ptaków</a>
+          <a href="#">Wyposażenie klatki</a>
+          <a href="#">Zabawki dla ptaków</a>
+          <a href="#">Pielęgnacja ptaków</a>
+          <a href="#">Dzikie ptaki</a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a href="#" class="nav-link">🐠 Akwarystyka <span class="arr">▾</span></a>
+      <div class="dropdown">
+        <div class="dropdown-col">
+          <div class="dropdown-header">Karma i akcesoria</div>
+          <a href="#">Pokarm dla rybek</a>
+          <a href="#">Akwaria</a>
+          <a href="#">Filtry i pompy</a>
+          <a href="#">Oświetlenie</a>
+          <a href="#">Pielęgnacja wody</a>
+          <a href="#">Dekoracje akwarium</a>
+          <a href="#">Woda morska</a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a href="#" class="nav-link">🦎 Terrarystyka <span class="arr">▾</span></a>
+      <div class="dropdown">
+        <div class="dropdown-col">
+          <div class="dropdown-header">Terrarium</div>
+          <a href="#">Pokarm dla gadów</a>
+          <a href="#">Terraria</a>
+          <a href="#">Oświetlenie</a>
+          <a href="#">Ogrzewanie</a>
+          <a href="#">Suplementy dla gadów</a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a href="#" class="nav-link">🌿 Ogród i staw <span class="arr">▾</span></a>
+      <div class="dropdown">
+        <div class="dropdown-col">
+          <a href="#">Karma dla ryb stawowych</a>
+          <a href="#">Oczka wodne</a>
+          <a href="#">Filtry do stawu</a>
+          <a href="#">Karmniki dla ptaków</a>
+          <a href="#">Odstraszacze zwierząt</a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a href="#" class="nav-link">🏥 VET</a>
+    </div>
+    <div class="nav-item promo">
+      <a href="#" class="nav-link">🔥 Promocje</a>
+    </div>
+    <div class="nav-item">
+      <a href="#" class="nav-link">📖 Poradnik</a>
+    </div>
+    <div class="nav-item">
+      <a href="#" class="nav-link">🏷️ Marki <span class="arr">▾</span></a>
+      <div class="dropdown">
+        <div class="dropdown-col">
+          <a href="#">Royal Canin</a>
+          <a href="#">Hill's Science Plan</a>
+          <a href="#">Purina Pro Plan</a>
+          <a href="#">Animonda</a>
+          <a href="#">Brit</a>
+          <a href="#">GranataPet</a>
+          <a href="#">AniOne</a>
+          <a href="#">Real Nature</a>
+          <a href="#">MultiFit</a>
+          <a href="#">Premiere</a>
+          <a href="#">Josera</a>
+          <a href="#">Bewital</a>
+          <a href="#">Wszystkie marki →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- PROMOS STRIP -->
+<div class="promos-strip">
+  <div class="promos-inner">
+    <div class="promo-item"><span class="promo-icon">🚚</span> <strong>Darmowa dostawa</strong> od 149 zł</div>
+    <div class="promo-item"><span class="promo-icon">📦</span> <strong>Wysyłka tego samego dnia</strong> do 14:00</div>
+    <div class="promo-item"><span class="promo-icon">🔄</span> <strong>Zwrot 45 dni</strong> bez podania powodu</div>
+    <div class="promo-item"><span class="promo-icon">🔒</span> <strong>Bezpieczne płatności</strong> BLIK, Przelewy24, karta</div>
+    <div class="promo-item"><span class="promo-icon">💬</span> <strong>Eksperci online</strong> pon–pt 8–20</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">🐾 Twój zaufany sklep zoologiczny</div>
+      <h1>Wszystko, czego<br>potrzebuje Twój<br><em>pupil</em></h1>
+      <p class="hero-sub">Najlepsze karmy, akcesoria i przysmaki dla psów, kotów i małych zwierząt. Ponad 15 000 produktów w najlepszych cenach.</p>
+      <div class="hero-btns">
+        <a href="#produkty" class="btn-primary">🛒 Przeglądaj sklep</a>
+        <a href="#kategorie" class="btn-outline">Kategorie ▾</a>
+      </div>
+    </div>
+    <div class="hero-visual" id="heroVisual">
+      <div class="hero-card" onclick="filterProducts('pies-karma')"><div class="hero-card-emoji">🐕</div><div class="hero-card-label">Pies</div><div class="hero-card-count">4 200+ produktów</div></div>
+      <div class="hero-card" onclick="filterProducts('kot-karma')"><div class="hero-card-emoji">🐈</div><div class="hero-card-label">Kot</div><div class="hero-card-count">3 800+ produktów</div></div>
+      <div class="hero-card"><div class="hero-card-emoji">🐹</div><div class="hero-card-label">Małe zwierzęta</div><div class="hero-card-count">1 200+ produktów</div></div>
+      <div class="hero-card"><div class="hero-card-emoji">🦜</div><div class="hero-card-label">Ptaki</div><div class="hero-card-count">900+ produktów</div></div>
+      <div class="hero-card"><div class="hero-card-emoji">🐠</div><div class="hero-card-label">Akwarystyka</div><div class="hero-card-count">1 500+ produktów</div></div>
+      <div class="hero-card"><div class="hero-card-emoji">🦎</div><div class="hero-card-label">Terrarystyka</div><div class="hero-card-count">600+ produktów</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="kategorie" style="background:#fff">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Wybierz <span>kategorię</span></div>
+        <div class="section-sub">Znajdź produkty dopasowane do Twojego pupila</div>
+      </div>
+      <a href="#" class="view-all">Wszystkie kategorie →</a>
+    </div>
+    <div class="cats-grid">
+      <div class="cat-card" onclick="filterProducts('pies-karma')"><div class="cat-emoji">🐕</div><div class="cat-name">Pies</div><div class="cat-count">4 200 prod.</div></div>
+      <div class="cat-card" onclick="filterProducts('kot-karma')"><div class="cat-emoji">🐈</div><div class="cat-name">Kot</div><div class="cat-count">3 800 prod.</div></div>
+      <div class="cat-card"><div class="cat-emoji">🐹</div><div class="cat-name">Małe zwierzęta</div><div class="cat-count">1 200 prod.</div></div>
+      <div class="cat-card"><div class="cat-emoji">🦜</div><div class="cat-name">Ptaki</div><div class="cat-count">900 prod.</div></div>
+      <div class="cat-card"><div class="cat-emoji">🐠</div><div class="cat-name">Akwarystyka</div><div class="cat-count">1 500 prod.</div></div>
+      <div class="cat-card"><div class="cat-emoji">🦎</div><div class="cat-name">Terrarystyka</div><div class="cat-count">600 prod.</div></div>
+      <div class="cat-card"><div class="cat-emoji">🌿</div><div class="cat-name">Ogród i staw</div><div class="cat-count">450 prod.</div></div>
+      <div class="cat-card"><div class="cat-emoji">🏥</div><div class="cat-name">VET</div><div class="cat-count">320 prod.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section" id="produkty">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Polecane <span>produkty</span></div>
+        <div class="section-sub">Bestsellery i nowości w naszym sklepie</div>
+      </div>
+      <a href="#" class="view-all">Wszystkie produkty →</a>
+    </div>
+    <div class="filter-bar">
+      <span class="filter-label">Filtruj:</span>
+      <button class="filter-btn active" onclick="filterProducts('all',this)">Wszystkie</button>
+      <button class="filter-btn" onclick="filterProducts('pies-karma',this)">🐕 Pies</button>
+      <button class="filter-btn" onclick="filterProducts('kot-karma',this)">🐈 Kot</button>
+      <button class="filter-btn" onclick="filterProducts('gryzonie',this)">🐹 Małe zwierzęta</button>
+      <button class="filter-btn" onclick="filterProducts('ptaki',this)">🦜 Ptaki</button>
+      <button class="filter-btn" onclick="filterProducts('ryby',this)">🐠 Akwarystyka</button>
+      <button class="filter-btn" onclick="filterProducts('sale',this)">🔥 Promocje</button>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+<section class="section" style="background:var(--green-xlight)">
+  <div class="section-inner">
+    <div class="promo-banner">
+      <div>
+        <h2>Program lojalnościowy<br><span>Zbieraj Łapki</span></h2>
+        <p>Za każdy zakup zbierasz punkty – Łapki. Wymieniaj je na rabaty i ekskluzywne nagrody. Już teraz dołącz do tysięcy zadowolonych opiekunów zwierząt.</p>
+        <a href="#" class="btn-primary">Dołącz do programu →</a>
+      </div>
+      <div class="promo-banner-visual">
+        <div class="big-pct">15%</div>
+        <p>rabatu<br>do wymiany</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section class="section" style="background:#fff">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Nasze <span>marki</span></div>
+        <div class="section-sub">Topowi producenci karm i akcesoriów dla zwierząt</div>
+      </div>
+    </div>
+    <div class="brands-row">
+      <div class="brand-pill active">Wszystkie</div>
+      <div class="brand-pill">Royal Canin</div>
+      <div class="brand-pill">Hill's</div>
+      <div class="brand-pill">Purina Pro Plan</div>
+      <div class="brand-pill">Animonda</div>
+      <div class="brand-pill">Brit</div>
+      <div class="brand-pill">GranataPet</div>
+      <div class="brand-pill">AniOne</div>
+      <div class="brand-pill">Real Nature</div>
+      <div class="brand-pill">MultiFit</div>
+      <div class="brand-pill">Josera</div>
+      <div class="brand-pill">Premiere</div>
+      <div class="brand-pill">Bewital</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section">
+  <div class="section-inner">
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🚚</div>
+        <div class="feature-title">Darmowa dostawa od 149 zł</div>
+        <div class="feature-desc">Wysyłka kurierem DHL, InPost lub do paczkomatu. Zamówienia złożone do 14:00 wysyłamy tego samego dnia.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔄</div>
+        <div class="feature-title">Zwrot 45 dni</div>
+        <div class="feature-desc">Nie jesteś zadowolony? Masz 45 dni na zwrot bez podawania przyczyny. Bezpłatny zwrot kurierem.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏅</div>
+        <div class="feature-title">Gwarancja najlepszej ceny</div>
+        <div class="feature-desc">Monitorujemy ceny na rynku. Jeśli znajdziesz taniej – powiedz nam, dopasujemy cenę lub zwrócimy różnicę.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💬</div>
+        <div class="feature-title">Eksperci ds. zwierząt</div>
+        <div class="feature-desc">Nasz zespół weterynarzy i zoologów pomoże dobrać najlepszą karmę i akcesoria dla Twojego pupila.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADVICE -->
+<section class="section" style="background:#fff">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Poradnik <span>opiekuna</span></div>
+        <div class="section-sub">Ekspercka wiedza od naszych specjalistów</div>
+      </div>
+      <a href="#" class="view-all">Wszystkie artykuły →</a>
+    </div>
+    <div class="advice-grid">
+      <div class="advice-card">
+        <div class="advice-img">🐕‍🦺</div>
+        <div class="advice-body">
+          <div class="advice-tag">Pies</div>
+          <div class="advice-title">Jak wybrać odpowiednią karmę dla swojego psa? Kompletny przewodnik</div>
+          <div class="advice-meta">Czas czytania: 8 min · Weterynarz Anna Kowalska</div>
+        </div>
+      </div>
+      <div class="advice-card">
+        <div class="advice-img">🐱</div>
+        <div class="advice-body">
+          <div class="advice-tag">Kot</div>
+          <div class="advice-title">Karma mokra vs sucha dla kota – co jest lepsze dla zdrowia?</div>
+          <div class="advice-meta">Czas czytania: 6 min · Lek. wet. Marek Nowak</div>
+        </div>
+      </div>
+      <div class="advice-card">
+        <div class="advice-img">🐠</div>
+        <div class="advice-body">
+          <div class="advice-tag">Akwarystyka</div>
+          <div class="advice-title">Jak założyć pierwsze akwarium? Krok po kroku dla początkujących</div>
+          <div class="advice-meta">Czas czytania: 12 min · Zoolog Piotr Wiśniewski</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <div class="newsletter-inner">
+    <h2>Bądź na bieżąco<br>z <span>najlepszymi ofertami</span></h2>
+    <p>Zapisz się do newslettera i otrzymaj <strong style="color:var(--gold-light)">10% rabatu</strong> na pierwsze zakupy. Ekskluzywne promocje tylko dla subskrybentów.</p>
+    <div class="newsletter-form">
+      <input type="email" placeholder="Twój adres e-mail" id="nlEmail">
+      <button onclick="subscribeNL()">Zapisz się</button>
+    </div>
+    <p class="nl-note">Możesz zrezygnować w każdej chwili. Nie spamujemy. Polityka prywatności.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="footer-logo-icon">🐾</div>
+        <div class="footer-logo-name">ZooNatura</div>
+      </div>
+      <p class="footer-desc">Twój zaufany sklep zoologiczny online. Oferujemy ponad 15 000 produktów dla psów, kotów, ptaków, gryzoni, ryb i gadów. Szybka dostawa, darmowe zwroty i wsparcie ekspertów.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn">📘</a>
+        <a href="#" class="social-btn">📸</a>
+        <a href="#" class="social-btn">🐦</a>
+        <a href="#" class="social-btn">▶️</a>
+        <a href="#" class="social-btn">📌</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Dla zwierząt</h4>
+      <a href="#">Karma dla psów</a>
+      <a href="#">Karma dla kotów</a>
+      <a href="#">Małe zwierzęta</a>
+      <a href="#">Ptaki</a>
+      <a href="#">Akwarystyka</a>
+      <a href="#">Terrarystyka</a>
+      <a href="#">Ogród i staw</a>
+      <a href="#">VET</a>
+    </div>
+    <div class="footer-col">
+      <h4>Zamówienie</h4>
+      <a href="#">Moje konto</a>
+      <a href="#">Historia zamówień</a>
+      <a href="#">Śledzenie paczki</a>
+      <a href="#">Metody dostawy</a>
+      <a href="#">Metody płatności</a>
+      <a href="#">Zwroty i reklamacje</a>
+      <a href="#">Regulamin</a>
+      <a href="#">Polityka prywatności</a>
+    </div>
+    <div class="footer-col">
+      <h4>Firma</h4>
+      <a href="#">O nas</a>
+      <a href="#">Blog i poradniki</a>
+      <a href="#">Nasze sklepy</a>
+      <a href="#">Program Łapki</a>
+      <a href="#">Newsletter</a>
+      <a href="#">Kariera</a>
+      <a href="#">Prasa</a>
+      <a href="#">Kontakt</a>
+    </div>
+    <div class="footer-col">
+      <h4>Kontakt</h4>
+      <a href="#">📞 +48 800 123 456</a>
+      <a href="#">📧 sklep@zoonatura.pl</a>
+      <a href="#">💬 Chat online</a>
+      <br>
+      <div style="color:rgba(255,255,255,.4);font-size:12.5px;line-height:1.8">
+        <div>Pon–Pt: 8:00–20:00</div>
+        <div>Sob: 9:00–16:00</div>
+        <div>Niedz: 10:00–14:00</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 ZooNatura Sp. z o.o. · Wszystkie prawa zastrzeżone · NIP: 123-456-78-90</p>
+    <div class="footer-payments">
+      <span class="pay-badge">BLIK</span>
+      <span class="pay-badge">Visa</span>
+      <span class="pay-badge">Mastercard</span>
+      <span class="pay-badge">PayPal</span>
+      <span class="pay-badge">P24</span>
+      <span class="pay-badge">ApplePay</span>
+    </div>
+  </div>
+</footer>
+
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ─── PRODUCTS DATA (scraped structure + 10% price markup) ───
+const products = [
+  // PIES – KARMA
+  {id:1,cat:'pies-karma',brand:'Royal Canin',name:'Medium Adult karma sucha dla psów ras średnich',weight:'4 kg',price:119.9,oldPrice:99.0,badge:'hit',emoji:'🐕',rating:4.8,reviews:234},
+  {id:2,cat:'pies-karma',brand:'Hill\'s Science Plan',name:'Advanced Fitness Adult karma z kurczakiem',weight:'12 kg',price:219.9,oldPrice:null,badge:'new',emoji:'🐕',rating:4.7,reviews:89},
+  {id:3,cat:'pies-karma',brand:'Purina Pro Plan',name:'Optibalance Medium Adult karma sucha',weight:'3 kg',price:74.9,oldPrice:64.9,badge:'sale',emoji:'🐕',rating:4.9,reviews:412},
+  {id:4,cat:'pies-karma',brand:'Animonda',name:'Gran Carno Adult wołowina + serce karma mokra',weight:'800 g',price:16.5,oldPrice:null,badge:null,emoji:'🥩',rating:4.6,reviews:178},
+  {id:5,cat:'pies-karma',brand:'Brit',name:'Premium By Nature Adult karma sucha z wołowiną',weight:'3 kg',price:58.9,oldPrice:52.0,badge:'sale',emoji:'🐕',rating:4.5,reviews:67},
+  {id:6,cat:'pies-karma',brand:'GranataPet',name:'Supreme Light karma niskokaloryczna dla psa',weight:'1 kg',price:49.9,oldPrice:null,badge:null,emoji:'🐕',rating:4.4,reviews:33},
+  {id:7,cat:'pies-karma',brand:'AniOne',name:'Maxi Adult karma sucha dla dużych ras',weight:'15 kg',price:154.9,oldPrice:139.0,badge:'hit',emoji:'🦮',rating:4.7,reviews:156},
+  {id:8,cat:'pies-karma',brand:'Real Nature',name:'Wilderness Adult Lachs karma bez zbóż',weight:'4 kg',price:109.9,oldPrice:null,badge:'new',emoji:'🐟',rating:4.8,reviews:91},
+  {id:9,cat:'pies-karma',brand:'Josera',name:'SensiPlus karma dla wrażliwych psów',weight:'900 g',price:32.9,oldPrice:28.0,badge:'sale',emoji:'🐕',rating:4.3,reviews:44},
+  {id:10,cat:'pies-karma',brand:'Bewital petfood',name:'Brakybel Mini Snacks przysmaki szkoleniowe',weight:'400 g',price:22.9,oldPrice:null,badge:null,emoji:'🦴',rating:4.6,reviews:202},
+  // KOT – KARMA
+  {id:11,cat:'kot-karma',brand:'Royal Canin',name:'Indoor Adult karma dla kotów domowych',weight:'2 kg',price:82.9,oldPrice:72.0,badge:'hit',emoji:'🐈',rating:4.9,reviews:567},
+  {id:12,cat:'kot-karma',brand:'Hill\'s Science Plan',name:'Adult Sterilised karma dla kotów po kastracji',weight:'3 kg',price:109.9,oldPrice:null,badge:'new',emoji:'🐈',rating:4.8,reviews:234},
+  {id:13,cat:'kot-karma',brand:'Purina Felix',name:'Sensations karma mokra w sosie saszetki',weight:'12×85 g',price:34.9,oldPrice:29.9,badge:'sale',emoji:'🐈',rating:4.6,reviews:889},
+  {id:14,cat:'kot-karma',brand:'Animonda',name:'Carny Adult mięso w galarecie puszka',weight:'400 g',price:14.9,oldPrice:null,badge:null,emoji:'🥩',rating:4.7,reviews:345},
+  {id:15,cat:'kot-karma',brand:'MultiFit',name:'Hairball Control karma dla kotów długowłosych',weight:'1.5 kg',price:37.9,oldPrice:33.0,badge:'sale',emoji:'🐱',rating:4.4,reviews:78},
+  {id:16,cat:'kot-karma',brand:'Premiere',name:'Sensitive Salmon karma z łososiem bez glutenu',weight:'1 kg',price:44.9,oldPrice:null,badge:'new',emoji:'🐟',rating:4.7,reviews:123},
+  // GRYZONIE
+  {id:17,cat:'gryzonie',brand:'AniOne',name:'Pokarm dla świnki morskiej ze świeżymi warzywami',weight:'1.5 kg',price:23.9,oldPrice:null,badge:null,emoji:'🐹',rating:4.5,reviews:89},
+  {id:18,cat:'gryzonie',brand:'Vitakraft',name:'Menues karma premium dla królika miniaturowego',weight:'2 kg',price:34.9,oldPrice:29.0,badge:'sale',emoji:'🐰',rating:4.6,reviews:112},
+  {id:19,cat:'gryzonie',brand:'MultiFit',name:'Siano Timothy alpejskie dla gryzoni i królików',weight:'500 g',price:19.9,oldPrice:null,badge:'new',emoji:'🌾',rating:4.8,reviews:234},
+  // PTAKI
+  {id:20,cat:'ptaki',brand:'AniOne',name:'Pokarm dla papużek falistych z witaminami',weight:'1 kg',price:16.9,oldPrice:14.5,badge:'sale',emoji:'🦜',rating:4.4,reviews:67},
+  {id:21,cat:'ptaki',brand:'Versele-Laga',name:'Prestige karma dla kanarków z jajkiem',weight:'800 g',price:22.9,oldPrice:null,badge:'new',emoji:'🐦',rating:4.7,reviews:45},
+  // RYBY
+  {id:22,cat:'ryby',brand:'Tetra',name:'TetraPro Energy chipsy wysoko energetyczne',weight:'100 ml',price:21.9,oldPrice:18.9,badge:'sale',emoji:'🐠',rating:4.6,reviews:178},
+  {id:23,cat:'ryby',brand:'JBL',name:'NovoGranoColor Mini pokarm granulowany kolorujący',weight:'250 ml',price:32.9,oldPrice:null,badge:null,emoji:'🐟',rating:4.5,reviews:93},
+];
+
+let cartCount = 0;
+let currentFilter = 'all';
+
+function renderProducts(filter) {
+  const grid = document.getElementById('productsGrid');
+  const filtered = filter === 'all' ? products : products.filter(p => p.cat === filter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card" data-id="${p.id}">
+      <div class="product-img-wrap">
+        <div style="font-size:72px;user-select:none">${p.emoji}</div>
+        ${p.badge ? `<span class="product-badge badge-${p.badge === 'hit' ? 'hit' : p.badge === 'new' ? 'new' : 'sale'}">${p.badge === 'hit' ? 'Bestseller' : p.badge === 'new' ? 'Nowość' : 'Sale'}</span>` : ''}
+        <button class="product-wishlist" onclick="addWish(${p.id},this)" title="Dodaj do listy życzeń">♡</button>
+      </div>
+      <div class="product-body">
+        <div class="product-brand">${p.brand}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-weight">${p.weight}</div>
+        <div class="product-rating">
+          <span class="stars">${'★'.repeat(Math.round(p.rating))}${'☆'.repeat(5-Math.round(p.rating))}</span>
+          ${p.rating.toFixed(1)} (${p.reviews})
+        </div>
+        <div class="product-footer">
+          <div>
+            ${p.oldPrice ? `<div class="product-price-old">${p.oldPrice.toFixed(2)} zł</div>` : ''}
+            <div class="product-price">${p.price.toFixed(2)} zł</div>
+          </div>
+          <button class="add-to-cart" onclick="addToCart(${p.id},this)" title="Dodaj do koszyka">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterProducts(cat, btn) {
+  currentFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderProducts(cat);
+  document.getElementById('produkty').scrollIntoView({behavior:'smooth'});
+}
+
+function addToCart(id, btn) {
+  cartCount++;
+  document.getElementById('cartCount').textContent = cartCount;
+  btn.textContent = '✓';
+  btn.style.background = 'var(--gold)';
+  setTimeout(() => { btn.textContent = '+'; btn.style.background = ''; }, 1400);
+}
+
+function addWish(id, btn) {
+  btn.textContent = '♥';
+  btn.style.color = '#e53935';
+}
+
+function handleSearch() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  if (!q) return;
+  const results = products.filter(p =>
+    p.name.toLowerCase().includes(q) ||
+    p.brand.toLowerCase().includes(q) ||
+    p.cat.includes(q)
+  );
+  const grid = document.getElementById('productsGrid');
+  if (results.length === 0) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:48px;color:var(--text-muted)">Brak wyników dla "'+q+'". Spróbuj innej frazy.</div>';
+  } else {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    grid.innerHTML = results.map(p => `
+      <div class="product-card">
+        <div class="product-img-wrap"><div style="font-size:72px">${p.emoji}</div></div>
+        <div class="product-body">
+          <div class="product-brand">${p.brand}</div>
+          <div class="product-name">${p.name}</div>
+          <div class="product-weight">${p.weight}</div>
+          <div class="product-footer">
+            <div class="product-price">${p.price.toFixed(2)} zł</div>
+            <button class="add-to-cart" onclick="addToCart(${p.id},this)">+</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+  document.getElementById('produkty').scrollIntoView({behavior:'smooth'});
+}
+
+function subscribeNL() {
+  const el = document.getElementById('nlEmail');
+  if (el.value && el.value.includes('@')) {
+    el.value = '';
+    el.placeholder = '✓ Dziękujemy! Kod rabatowy wysłany na e-mail';
+    el.style.borderColor = 'var(--gold)';
+  }
+}
+
+document.getElementById('searchInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') handleSearch();
+});
+
+window.addEventListener('scroll', () => {
+  document.getElementById('btt').classList.toggle('show', window.scrollY > 400);
+});
+
+document.querySelectorAll('.brand-pill').forEach(p => {
+  p.addEventListener('click', function() {
+    document.querySelectorAll('.brand-pill').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+renderProducts('all');
+</script>
+</body>
+</html>
