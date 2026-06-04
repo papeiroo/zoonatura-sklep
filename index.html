@@ -682,36 +682,39 @@ const CAT_MAP = {
 async function loadProducts() {
   try {
     const res = await fetch('./products.json');
-    if (!res.ok) throw new Error('brak pliku');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
-    allProducts = (Array.isArray(data) ? data : data.products ?? [])
-      .map(normalizeProduct)
-      .filter(p => p.price > 0);
+    const raw = Array.isArray(data) ? data : (data.products ?? data.items ?? []);
+    allProducts = raw.map(p => { try { return normalizeProduct(p); } catch(e) { return null; } })
+      .filter(p => p && p.price > 0);
+    console.log('Załadowano produktów:', allProducts.length);
   } catch(e) {
-    console.warn('Brak products.json, używam danych demo:', e);
+    console.warn('Błąd ładowania products.json:', e);
     allProducts = getDemoProducts();
   }
   filtered = [...allProducts];
-  renderStats();
-  renderCategories();
-  renderFilters();
-  renderBrands();
-  renderProducts();
+  try { renderStats(); } catch(e) { console.error('renderStats error:', e); }
+  try { renderCategories(); } catch(e) { console.error('renderCategories error:', e); }
+  try { renderFilters(); } catch(e) {}
+  try { renderBrands(); } catch(e) {}
+  try { renderProducts(); } catch(e) { console.error('renderProducts error:', e); }
 }
 
 function normalizeProduct(p) {
-  const price = p.price ?? p.pricing?.finalPrice ?? 0;
-  const originalPrice = p.originalPrice ?? p.pricing?.basePrice ?? null;
+  const price = Number(p.price ?? p.pricing?.finalPrice ?? 0) || 0;
+  const originalPrice = p.originalPrice ? Number(p.originalPrice) : (p.pricing?.basePrice ? Number(p.pricing.basePrice) : null);
+  const catPath = Array.isArray(p.categoryPath) ? p.categoryPath : [];
   return {
     id: String(p.id ?? p.sku ?? Math.random()),
-    slug: p.slug ?? '',
-    name: p.name ?? 'Produkt',
-    brand: p.brand ?? 'Maxi Zoo',
+    slug: String(p.slug ?? ''),
+    name: String(p.name ?? 'Produkt'),
+    brand: String(p.brand ?? 'Maxi Zoo'),
+    categoryPath: catPath,
     sku: p.sku ?? '',
     price: Number(price) || 0,
     originalPrice: originalPrice ? Number(originalPrice) : null,
-    category: p.category ?? p.categoryPath?.[0] ?? 'Inne',
-    categoryPath: p.categoryPath ?? [],
+    category: String(p.category ?? (Array.isArray(p.categoryPath) ? p.categoryPath[0] : '') ?? 'Inne'),
+    categoryPath: catPath,
     images: Array.isArray(p.images) ? p.images : [],
     availability: p.availability ?? 'in_stock',
     attributes: p.attributes ?? {},
@@ -731,7 +734,8 @@ function renderStats() {
 }
 
 function detectCatKey(p) {
-  const haystack = (p.category + ' ' + (p.categoryPath ?? []).join(' ')).toLowerCase();
+  const catArr = Array.isArray(p.categoryPath) ? p.categoryPath : [];
+  const haystack = (String(p.category ?? '') + ' ' + catArr.join(' ')).toLowerCase();
   for (const [key, { keywords }] of Object.entries(CAT_MAP)) {
     if (keywords.some(kw => haystack.includes(kw))) return key;
   }
